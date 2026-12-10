@@ -24,6 +24,11 @@ jobs:
           - { runner: macos-15, os: darwin, arch: arm64 }
           - { runner: macos-15-intel, os: darwin, arch: amd64 }
           - { runner: windows-2025, os: windows, arch: amd64 }
+          # native-image builds amd64 for x86-64-v3 unless told; these are
+          # for a CPU without AVX2, published as `-amd64-v1`.
+          - { runner: ubuntu-24.04, os: linux, arch: amd64, march: x86-64-v1, variant: -v1 }
+          - { runner: macos-15-intel, os: darwin, arch: amd64, march: x86-64-v1, variant: -v1 }
+          - { runner: windows-2025, os: windows, arch: amd64, march: x86-64-v1, variant: -v1 }
     runs-on: ${{ matrix.runner }}
     defaults:
       run:
@@ -37,6 +42,8 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build
+        env:
+          MARCH: ${{ matrix.march }}
         run: |
           grep -v '^#' versions | while read -r tool version; do
             [ -n "$tool" ] || continue
@@ -51,7 +58,7 @@ jobs:
           # failure's tail is published as one.
           if ! smoke/run.sh "$kotlinc" "$d8" > smoke.log 2>&1; then
             cat smoke.log
-            echo "::error title=smoke ${{ matrix.os }}-${{ matrix.arch }}::$(tail -c 3000 smoke.log | sed -e 's/%/%25/g' -e 's/\r//g' | sed -e ':a;N;$!ba;s/\n/%0A/g')"
+            echo "::error title=smoke ${{ matrix.os }}-${{ matrix.arch }}${{ matrix.variant }}::$(tail -c 3000 smoke.log | sed -e 's/%/%25/g' -e 's/\r//g' | sed -e ':a;N;$!ba;s/\n/%0A/g')"
             exit 1
           fi
           cat smoke.log
@@ -61,7 +68,7 @@ jobs:
           mkdir out
           cd dist
           for d in *; do
-            name=$d-${{ matrix.os }}-${{ matrix.arch }}
+            name=$d-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.variant }}
             if [ "${{ matrix.os }}" = windows ]; then
               7z a -tzip "../out/$name.zip" "./$d/*" >/dev/null
             else
@@ -72,7 +79,7 @@ jobs:
 
       - uses: actions/upload-artifact@v5
         with:
-          name: tools-${{ matrix.os }}-${{ matrix.arch }}
+          name: tools-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.variant }}
           path: out/*
           if-no-files-found: error
 

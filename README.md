@@ -25,10 +25,15 @@ tag publishes one release holding all of them:
 kotlinc-2.1.0-linux-amd64.tar.gz   (windows: .zip)
 d8-8.7.18-linux-amd64.tar.gz
 ...
+kotlinc-2.1.0-linux-amd64-v1.tar.gz
+...
 SHA256SUMS
 ```
 
-sngl pins a release tag and each asset's SHA-256.
+native-image builds amd64 for x86-64-v3 (AVX2, BMI2, FMA), which an older CPU,
+or a VM that hides those features, refuses at startup. Each amd64 tool is also
+built for x86-64-v1 and published as `-amd64-v1`. sngl pins a release tag and
+each asset's SHA-256, and picks the amd64 build this CPU runs.
 
 ## Running kotlinc
 

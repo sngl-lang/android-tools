@@ -24,6 +24,7 @@ rm -rf "${out:?}"/*
 mkdir -p "$out/bin"
 "$native_image" \
 	--no-fallback \
+	${MARCH:+-march=$MARCH} \
 	-H:+AddAllCharsets \
 	-H:ConfigurationFileDirectories="$here/config/$version" \
 	-cp "$work/r8.jar" \

@@ -57,6 +57,7 @@ mkdir -p "$out/bin" "$out/lib" "$out/home" "$out/root" "$out/plugins"
 # config files they name, so its own native-image config is excluded.
 "$native_image" \
 	--no-fallback \
+	${MARCH:+-march=$MARCH} \
 	-H:+AddAllCharsets \
 	--exclude-config 'kotlin-compiler\.jar' '^/META-INF/native-image/.*' \
 	-H:ConfigurationFileDirectories="$config" \

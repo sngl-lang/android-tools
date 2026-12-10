@@ -4,6 +4,12 @@
 
 : "${GRAALVM_HOME:?set GRAALVM_HOME to a GraalVM CE 21 install}"
 
+# MARCH, when set, is the instruction set an image is built for (native-image
+# -march). Unset, native-image's default holds, which on amd64 is x86-64-v3:
+# a CPU without AVX2, BMI2 or FMA -- an older one, or a VM hiding them --
+# refuses that image at startup, so a release builds an x86-64-v1 one beside
+# it.
+
 case "$(uname -s)" in
 Linux) host_os=linux ;;
 Darwin) host_os=darwin ;;
