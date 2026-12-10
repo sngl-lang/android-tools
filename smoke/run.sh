@@ -17,12 +17,12 @@ work=$(abspath "$(mktemp -d)")
 trap 'rm -rf "$work"' EXIT
 cd "$work"
 
-curl -fsSL -o platform.zip https://dl.google.com/android/repository/platform-35_r02.zip
+curl -fsSL --retry 5 -o platform.zip https://dl.google.com/android/repository/platform-35_r02.zip
 "$jar" xf platform.zip android-35/android.jar
-curl -fsSL -o runtime.aar \
+curl -fsSL --retry 5 -o runtime.aar \
 	https://dl.google.com/android/maven2/androidx/compose/runtime/runtime-android/1.7.6/runtime-android-1.7.6.aar
 mkdir aar && (cd aar && "$jar" xf ../runtime.aar classes.jar)
-curl -fsSL -o serialization.jar \
+curl -fsSL --retry 5 -o serialization.jar \
 	https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar
 
 cp=$(classpath android-35/android.jar aar/classes.jar serialization.jar "$kotlinc/lib/kotlin-stdlib.jar")

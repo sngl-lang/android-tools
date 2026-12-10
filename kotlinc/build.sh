@@ -39,7 +39,7 @@ config=$here/config/$version
 work=$(abspath "$(mktemp -d)")
 trap 'rm -rf "$work"' EXIT
 
-curl -fsSL -o "$work/kotlin.zip" \
+curl -fsSL --retry 5 -o "$work/kotlin.zip" \
 	"https://github.com/JetBrains/kotlin/releases/download/v$version/kotlin-compiler-$version.zip"
 (cd "$work" && "$jar" xf kotlin.zip)
 lib=$work/kotlinc/lib

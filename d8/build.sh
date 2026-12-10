@@ -17,7 +17,7 @@ here=$(abspath "$(dirname "$0")")
 work=$(abspath "$(mktemp -d)")
 trap 'rm -rf "$work"' EXIT
 
-curl -fsSL -o "$work/r8.jar" \
+curl -fsSL --retry 5 -o "$work/r8.jar" \
 	"https://dl.google.com/android/maven2/com/android/tools/r8/$version/r8-$version.jar"
 
 rm -rf "${out:?}"/*
