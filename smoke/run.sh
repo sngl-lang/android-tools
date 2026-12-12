@@ -22,7 +22,10 @@ curl -fsSL --retry 5 -o platform.zip https://dl.google.com/android/repository/pl
 curl -fsSL --retry 5 -o runtime.aar \
 	https://dl.google.com/android/maven2/androidx/compose/runtime/runtime-android/1.7.6/runtime-android-1.7.6.aar
 mkdir aar && (cd aar && "$jar" xf ../runtime.aar classes.jar)
-curl -fsSL --retry 5 -o serialization.jar \
+# Maven Central answers curl's default User-Agent from a shared runner with
+# 429 often enough to fail a release, so this one names itself and waits
+# longer between tries.
+curl -fsSL --retry 5 --retry-delay 15 -A android-tools-smoke -o serialization.jar \
 	https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar
 # A Java library whose packages carry annotations (media3's @NonNullApi):
 # reading them reaches extension points sngl's examples never did.
