@@ -1,6 +1,15 @@
 [
 {
+  "name":"[Lcom.intellij.lang.jvm.facade.JvmElementProvider;"
+},
+{
+  "name":"[Lcom.intellij.psi.PsiDirectory;"
+},
+{
   "name":"[Lcom.intellij.psi.PsiElementFinder;"
+},
+{
+  "name":"[Lcom.intellij.psi.augment.PsiAugmentProvider;"
 },
 {
   "name":"[Lcom.intellij.util.KeyedLazyInstanceEP;"
@@ -230,6 +239,9 @@
   "name":"com.intellij.codeInsight.ContainerProvider"
 },
 {
+  "name":"com.intellij.lang.jvm.facade.JvmElementProvider"
+},
+{
   "name":"com.intellij.openapi.application.ApplicationManager",
   "fields":[{"name":"ourApplication"}]
 },
@@ -254,6 +266,13 @@
   "name":"com.intellij.psi.PsiElementFinder"
 },
 {
+  "name":"com.intellij.psi.SingleRootFileViewProvider",
+  "fields":[{"name":"myPsiFile"}]
+},
+{
+  "name":"com.intellij.psi.augment.PsiAugmentProvider"
+},
+{
   "name":"com.intellij.psi.compiled.ClassFileDecompilers",
   "queryAllDeclaredConstructors":true,
   "methods":[{"name":"<init>","parameterTypes":[] }]
@@ -264,6 +283,10 @@
 {
   "name":"com.intellij.psi.impl.source.JavaFileElementType",
   "methods":[{"name":"getExternalId","parameterTypes":[] }]
+},
+{
+  "name":"com.intellij.psi.stubs.StubBase",
+  "fields":[{"name":"myPsi"}]
 },
 {
   "name":"com.intellij.util.ConcurrentLongObjectHashMap",
@@ -278,6 +301,14 @@
 },
 {
   "name":"com.intellij.util.QueryExecutor"
+},
+{
+  "name":"com.intellij.util.containers.ConcurrentIntObjectHashMap",
+  "fields":[{"name":"baseCount"}, {"name":"cellsBusy"}, {"name":"sizeCtl"}, {"name":"transferIndex"}]
+},
+{
+  "name":"com.intellij.util.containers.ConcurrentIntObjectHashMap$CounterCell",
+  "fields":[{"name":"value"}]
 },
 {
   "name":"java.lang.Boolean"

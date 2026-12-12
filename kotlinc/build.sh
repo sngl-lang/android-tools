@@ -53,6 +53,12 @@ done
 rm -rf "${out:?}"/*
 mkdir -p "$out/bin" "$out/lib" "$out/home" "$out/root" "$out/plugins"
 
+# The traced config holds what sngl's compiles reached; every extension
+# point's type is added whether reached or not, since IntelliJ loads each by
+# name the first time a compile asks for it (ExtensionPoints.java says more).
+mkdir -p "$work/ep"
+"$java" -cp "$cp" "$here/ExtensionPoints.java" "$lib/kotlin-compiler.jar" "$work/ep/reflect-config.json"
+
 # kotlin-compiler.jar shades jline's native-image.properties without the
 # config files they name, so its own native-image config is excluded.
 "$native_image" \
@@ -60,7 +66,7 @@ mkdir -p "$out/bin" "$out/lib" "$out/home" "$out/root" "$out/plugins"
 	${MARCH:+-march=$MARCH} \
 	-H:+AddAllCharsets \
 	--exclude-config 'kotlin-compiler\.jar' '^/META-INF/native-image/.*' \
-	-H:ConfigurationFileDirectories="$config" \
+	-H:ConfigurationFileDirectories="$config,$work/ep" \
 	-cp "$cp" \
 	-o "$out/bin/kotlinc" \
 	org.jetbrains.kotlin.cli.jvm.K2JVMCompiler

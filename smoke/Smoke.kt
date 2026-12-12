@@ -18,3 +18,9 @@ fun Counter(start: Int): Int {
 }
 
 fun describe(): String = java.lang.String.valueOf(Route(2))
+
+// media3's packages are annotated @NonNullApi, so implementing one of its Java
+// interfaces makes kotlinc read Java package annotations.
+object Listener : androidx.media3.common.Player.Listener {
+    override fun onIsPlayingChanged(isPlaying: Boolean) {}
+}

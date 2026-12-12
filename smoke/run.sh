@@ -24,8 +24,13 @@ curl -fsSL --retry 5 -o runtime.aar \
 mkdir aar && (cd aar && "$jar" xf ../runtime.aar classes.jar)
 curl -fsSL --retry 5 -o serialization.jar \
 	https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar
+# A Java library whose packages carry annotations (media3's @NonNullApi):
+# reading them reaches extension points sngl's examples never did.
+curl -fsSL --retry 5 -o media3.aar \
+	https://dl.google.com/android/maven2/androidx/media3/media3-common/1.5.1/media3-common-1.5.1.aar
+mkdir media3 && (cd media3 && "$jar" xf ../media3.aar classes.jar)
 
-cp=$(classpath android-35/android.jar aar/classes.jar serialization.jar "$kotlinc/lib/kotlin-stdlib.jar")
+cp=$(classpath android-35/android.jar aar/classes.jar serialization.jar media3/classes.jar "$kotlinc/lib/kotlin-stdlib.jar")
 "$kotlinc/bin/kotlinc$exe" \
 	-no-jdk -no-stdlib -no-reflect -jvm-target 17 \
 	-Xdisable-default-scripting-plugin \
@@ -42,7 +47,7 @@ grep -q 'androidx/compose/runtime/Composer' classes/smoke/SmokeKt.class ||
 
 mkdir dex
 "$d8/bin/d8$exe" --lib android-35/android.jar --min-api 26 --output dex \
-	--classpath aar/classes.jar --classpath serialization.jar \
+	--classpath aar/classes.jar --classpath serialization.jar --classpath media3/classes.jar \
 	--classpath "$kotlinc/lib/kotlin-stdlib.jar" \
 	classes/smoke/*.class
 test -s dex/classes.dex || { echo "d8 wrote no classes.dex" >&2 && exit 1; }

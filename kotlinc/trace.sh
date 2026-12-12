@@ -1,7 +1,8 @@
 #!/bin/bash
 # Regenerates config/<version> by running the JVM kotlinc under the
 # native-image agent over real sources. Run it once per Kotlin version, over
-# a small and a large app (sngl's examples/hello and examples/pokedex), so the
+# a small and a large app (sngl's examples/hello and examples/pokedex) and an
+# app built against Java libraries with package annotations (media3), so the
 # merged trace covers what the compiler reaches.
 #
 #   kotlinc/trace.sh <kotlin-dist-lib-dir> <version> <kotlinc args...>
